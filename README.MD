@@ -1,12 +1,19 @@
-# SOUP - Show off Upcoming Posts
-![License](https://img.shields.io/badge/license-GPL--2.0%2B-green.svg) [![GitHub issues](http://img.shields.io/github/issues/theukedge/soup-show-off-upcoming-posts.svg)](https://github.com/theukedge/soup-show-off-upcoming-posts/issues) [![Total downloads](http://img.shields.io/wordpress/plugin/dt/soup-show-off-upcoming-posts.svg)](https://wordpress.org/extend/plugins/soup-show-off-upcoming-posts/stats/) [![Version](https://img.shields.io/wordpress/plugin/v/soup-show-off-upcoming-posts.svg)](https://wordpress.org/extend/plugins/soup-show-off-upcoming-posts/changelog/) [![Tested to WordPress version](https://img.shields.io/wordpress/v/soup-show-off-upcoming-posts.svg)](https://wordpress.org/plugins/soup-show-off-upcoming-posts/) [![Rating on WordPress.org](http://img.shields.io/wordpress/plugin/r/soup-show-off-upcoming-posts.svg)](https://wordpress.org/support/view/plugin-reviews/soup-show-off-upcoming-posts)
+# SOUP - Show Off Upcoming Posts
 
-### Welcome to the GitHub Repository
+A WordPress widget for displaying scheduled post titles and optional publication dates, RSS and newsletter links.
 
-SOUP creates a widget in your sidebar which allows you to display your upcoming posts (scheduled, drafts, or both) to your readers. The idea is to entice your readers to come back and read the article once it gets published, or better yet, subscribe to your RSS feed and/or newsletter.
+## Proposed 2.4 maintenance release
 
-## Bugs ##
-If you find an issue, let me know [here](https://github.com/theukedge/soup-show-off-upcoming-posts/issues/new).
+This update modernizes the widget constructor, fixes settings handling, validates inputs, protects password-protected titles and reduces unnecessary query work. It preserves the `soupwidget` ID, existing setting keys, text domain and `soup_query` filter. The default post count is three; the supported range is 1–50. Custom filters remain responsible for the visibility of posts they explicitly select.
 
-## Contributions ##
-I openly welcome community contributions, including bug fixes and new features. Please feel free to [fork the project](https://github.com/theukedge/soup-show-off-upcoming-posts/fork) and submit a pull request.
+## Requirements and testing
+
+Proposed minimums: WordPress 5.2 and PHP 7.4. Use a currently supported PHP version for production. These minimums are not a certification of runtime compatibility. GitHub Actions checks PHP syntax across the configured versions. WordPress integration tests remain necessary before release.
+
+## Contributing
+
+Fork the [upstream project](https://github.com/theukedge/soup-show-off-upcoming-posts), create a branch, and submit a pull request. Report bugs through the upstream issue tracker.
+
+## License
+
+GPL-2.0. Original copyright Dave Clements (2016). See LICENSE in the upstream repository.
