@@ -4,16 +4,16 @@ Tags: upcoming, scheduled, posts, widget, rss
 Requires at least: 5.2
 Requires PHP: 7.4
 Tested up to: 5.2.3
-Stable tag: 2.4
+Stable tag: 2.5
 License: GPLv2
 License URI: https://www.gnu.org/licenses/old-licenses/gpl-2.0.html
 
-Display scheduled post titles in a sidebar widget.
+Display scheduled post titles using a widget or shortcode.
 
 == Description ==
 SOUP helps readers discover upcoming posts and subscribe to your RSS feed or newsletter. Configure the widget title, number of posts, scheduled date display, sort order, empty message and subscription links.
 
-Scheduled posts are displayed by default. Password-protected posts are excluded. The soup_query filter can customize the query; site developers should take care not to expose unpublished or private information through custom filters.
+Only scheduled posts from public, viewable post types are displayed. Password-protected and individually hidden posts are excluded. The soup_query filter remains available for widgets; soup_shortcode_query is available for shortcodes. Results are restricted to scheduled posts even if a filter requests other statuses.
 
 Development and contributions: https://github.com/theukedge/soup-show-off-upcoming-posts
 
@@ -23,9 +23,12 @@ Development and contributions: https://github.com/theukedge/soup-show-off-upcomi
 3. Go to Appearance > Widgets and add Upcoming Posts.
 4. Configure and save the widget.
 
+== Shortcodes ==
+Use [soup_upcoming_posts number="5" show_date="yes" category="travel"] in a Shortcode block. Category filtering uses the built-in category taxonomy.
+
 == Frequently Asked Questions ==
 = How can I limit the widget to one category? =
-Use the existing soup_query filter. For example:
+Select a category in the widget settings, or use the existing soup_query filter. For example:
 
 `add_filter( 'soup_query', function( $args ) {
     $args['cat'] = 3;
@@ -40,6 +43,13 @@ No public preview links are generated. Titles are intentionally unlinked.
 2. Widget settings.
 
 == Changelog ==
+= 2.5 =
+* Add shortcode and shared query/rendering functions.
+* Add category and public post type selection, custom dates and subscription labels.
+* Add optional permission-checked edit links and hide-empty behavior.
+* Add per-post visibility controls.
+* Restrict public output to scheduled, non-password-protected, non-hidden posts.
+
 = 2.4 =
 * Replace the legacy constructor for PHP 8 compatibility.
 * Preserve the existing widget ID, setting keys and query filter.
@@ -63,5 +73,8 @@ No public preview links are generated. Titles are intentionally unlinked.
 * October 1, 2015: Refactored the widget to use WP_Query.
 
 == Upgrade Notice ==
+= 2.5 =
+Existing widget settings are retained. Filters that previously displayed drafts or other statuses will no longer expose those posts. Test on staging.
+
 = 2.4 =
 PHP 7.4 or newer is required. Existing widget IDs and settings are retained. Verify on staging before updating production. The tested-up-to value remains the upstream declaration until WordPress runtime testing is completed.

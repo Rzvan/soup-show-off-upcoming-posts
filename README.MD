@@ -1,19 +1,26 @@
 # SOUP - Show Off Upcoming Posts
 
-A WordPress widget for displaying scheduled post titles and optional publication dates, RSS and newsletter links.
+Proposed v2.5 of Dave Clements' GPL-2.0 WordPress plugin. Display scheduled titles with the existing Upcoming Posts widget or a shortcode.
 
-## Proposed 2.4 maintenance release
+## Shortcode examples
 
-This update modernizes the widget constructor, fixes settings handling, validates inputs, protects password-protected titles and reduces unnecessary query work. It preserves the `soupwidget` ID, existing setting keys, text domain and `soup_query` filter. The default post count is three; the supported range is 1–50. Custom filters remain responsible for the visibility of posts they explicitly select.
+- `[soup_upcoming_posts]`
+- `[soup_upcoming_posts number="5" show_date="yes" date_format="F j, Y"]`
+- `[soup_upcoming_posts category="travel" number="3"]`
+- `[soup_upcoming_posts post_type="events" hide_empty="yes" title="Coming soon"]`
+- `[soup_upcoming_posts show_rss="yes" rss_text="Follow our feed"]`
+- `[soup_upcoming_posts show_newsletter="yes" newsletter_url="https://example.com/subscribe" newsletter_text="Join our newsletter"]`
+- `[soup_upcoming_posts show_edit="yes" post_order="rand" title=""]`
 
-## Requirements and testing
+Other attributes: `no_results`, `show_date`, `show_rss`, `show_newsletter`, `post_order` (`date` or `rand`), `date_format` (PHP format, blank uses site default). Boolean values accept yes/on/1/true. Number is limited to 1–50.
 
-Proposed minimums: WordPress 5.2 and PHP 7.4. Use a currently supported PHP version for production. These minimums are not a certification of runtime compatibility. GitHub Actions checks PHP syntax across the configured versions. WordPress integration tests remain necessary before release.
+## Visibility and compatibility
+
+The widget ID `soupwidget`, existing settings and widget `soup_query` hook remain. The shortcode uses `soup_shortcode_query` instead. Both restrict output to future posts from public, viewable post types, excluding attachments, password-protected posts and posts hidden using the SOUP editor meta box. This intentionally changes behavior for filters selecting drafts or published posts. Scheduled titles are public teasers, not public preview links. Category filtering applies only to the built-in category taxonomy; selecting a category with an unsupported type yields no results. Invalid post types fall back to posts. Optional edit links require edit permission for each post; configure page caches not to serve logged-in HTML to guests. The hide-empty option suppresses widget wrappers and subscription links too.
+
+Minimum declarations remain WordPress 5.2 and PHP 7.4. Runtime compatibility has not been independently verified. Keep the existing GitHub Actions workflow and original LICENSE, assets and screenshots.
 
 ## Contributing
 
-Fork the [upstream project](https://github.com/theukedge/soup-show-off-upcoming-posts), create a branch, and submit a pull request. Report bugs through the upstream issue tracker.
-
-## License
-
-GPL-2.0. Original copyright Dave Clements (2016). See LICENSE in the upstream repository.
+Upstream: https://github.com/theukedge/soup-show-off-upcoming-posts
+Original copyright Dave Clements (2016). GPL-2.0; see LICENSE.

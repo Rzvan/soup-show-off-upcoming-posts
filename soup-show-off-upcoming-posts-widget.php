@@ -3,7 +3,7 @@
  * Plugin Name: SOUP - Show Off Upcoming Posts
  * Plugin URI: https://github.com/theukedge/soup-show-off-upcoming-posts
  * Description: Displays your upcoming posts to tease your readers
- * Version: 2.4
+ * Version: 2.5
  * Author: Dave Clements
  * Author URI: https://www.theukedge.com
  * License: GPLv2
@@ -23,4 +23,8 @@ if ( ! defined( 'SOUP_PLUGIN_DIR' ) ) {
 if ( ! defined( 'SOUP_PLUGIN_URL' ) ) {
 	define( 'SOUP_PLUGIN_URL', plugin_dir_url( __FILE__ ) );
 }
+require_once SOUP_PLUGIN_DIR . 'includes/query.php';
+require_once SOUP_PLUGIN_DIR . 'includes/renderer.php';
+require_once SOUP_PLUGIN_DIR . 'includes/shortcode.php';
+require_once SOUP_PLUGIN_DIR . 'includes/post-options.php';
 require_once SOUP_PLUGIN_DIR . 'includes/widget.php';

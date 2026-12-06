@@ -1,15 +1,17 @@
-# v2.4 staging and contribution checklist
+# v2.5 staging checklist
 
-This is a replacement-file overlay, not a standalone plugin ZIP. Extract into a clone of the upstream repository; retain LICENSE, assets, screenshots and index.php. Remove the obsolete .travis.yml if desired. Review the README changes against upstream before committing.
+Overlay the replacement files onto the v2.5 branch, retaining the existing workflow and LICENSE. Back up database and files before staging tests.
 
-- Back up the site and database. Install the original plugin, configure multiple widget instances, then replace files without uninstalling.
-- Confirm existing sidebar placements, titles, URLs and settings survive.
-- Enable and disable each checkbox; save and reload. Confirm off means hidden.
-- Schedule three posts with distinct dates; check earliest-first and random modes, date format, and empty message.
-- Schedule a password-protected post; verify its title is absent even if a custom soup_query filter requests password-protected posts.
-- Check special characters in titles, URL attributes and translated messages.
-- Verify invalid newsletter URLs, blank URLs, invalid sorting and post counts outside 1–50.
-- Test a category filter, RSS link, theme wrappers, classic widgets and block-based legacy widget editor. Check PHP logs with WP_DEBUG enabled.
-- Test on supported WordPress/PHP combinations before raising Tested up to or publishing.
+- Upgrade from v2.4 without uninstalling and confirm saved settings and widget placements persist.
+- Repeat v2.4 checkbox, date, sort, subscription, empty-message and password-protection checks.
+- Add the basic shortcode and each README example to a page; compare results with widget output.
+- Verify category selection, a public scheduled custom post type, unsupported category/type combination and invalid type fallback.
+- Check custom subscription labels, date formats, blank title, count boundaries and invalid URLs.
+- Hide a scheduled post via the SOUP editor meta box; save, verify absence in both outputs, uncheck and verify it returns. Test classic and block editors.
+- Confirm drafts/private/password-protected/hidden posts never appear even when custom query filters request them.
+- Enable edit links; test administrator, author of a different post, subscriber and logged-out visitor. Verify page cache does not leak logged-in markup.
+- Verify hide-empty removes the complete output, including wrappers and subscription links.
+- Confirm existing widget soup_query filter and new soup_shortcode_query hook work for category/order changes.
+- Check WP_DEBUG logs and run the existing PHP matrix workflow.
 
-Local verification: both replacement PHP files passed php -l under PHP 8.4.24. No live WordPress instance or upstream git clone was available in the build environment. The workflow has not been run on GitHub.
+Local tests: PHP 8.4 syntax checks and a limited mocked smoke test (not WordPress integration). Minimum WordPress/PHP compatibility declarations remain unverified at runtime.
